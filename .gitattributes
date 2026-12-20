@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.xz binary
+*.zip binary
+*.asc text eol=lf
