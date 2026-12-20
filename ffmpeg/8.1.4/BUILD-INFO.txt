@@ -1,0 +1,30 @@
+FFmpeg libraries shipped with SideDisplay
+=========================================
+
+This software uses libraries from the FFmpeg project under the LGPLv3.
+SideDisplay ships avcodec-62.dll, avutil-60.dll and swscale-9.dll, built from the unmodified
+FFmpeg 8.1.4 release source with build-ffmpeg.sh (in this bundle):
+
+  File:     ffmpeg-8.1.4-sidedisplay-win64-lgpl-shared.zip
+  SHA256:   66f0bfa7c2a1ec3a9bae25addd67368c3cad8855af1941ea78bc0e404f2cf352
+
+Files in this bundle:
+  ffmpeg-8.1.4.tar.xz
+      FFmpeg 8.1.4 source (https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz, SHA256 8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac)
+  build-ffmpeg.sh
+      The build script (cross-compiles on Linux/WSL with MinGW-w64; see the comments at the top)
+  libvpl-412c5cffe3022d5ebb8a955c3b30afe7bd2e3929.zip
+      https://github.com/intel/libvpl.git at commit 412c5cffe3022d5ebb8a955c3b30afe7bd2e3929, MIT license
+  nv-codec-headers-ced4f8eba3ba5dd431932cba17928f0dffdaeb2b.zip
+      https://github.com/FFmpeg/nv-codec-headers.git at commit ced4f8eba3ba5dd431932cba17928f0dffdaeb2b, MIT license
+  AMF-57ee0cfb0e1a08d9041f77435653794c1b012be0.zip
+      https://github.com/GPUOpen-LibrariesAndSDKs/AMF.git at commit 57ee0cfb0e1a08d9041f77435653794c1b012be0 (only amf/public/include), MIT license
+
+How to rebuild (Ubuntu 24.04 or later, or WSL):
+  sudo apt-get install -y build-essential gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 nasm pkg-config cmake git curl xz-utils python3
+  bash build-ffmpeg.sh <output dir>
+  (The script downloads the same sources by SHA256 and commit id. To build from this bundle offline,
+  replace its download steps with the files above.)
+
+configure line (as embedded in avcodec-62.dll):
+--prefix=/tmp/sdw-ffmpeg-build/install --cross-prefix=x86_64-w64-mingw32- --arch=x86_64 --target-os=mingw32 --pkg-config=pkg-config --pkg-config-flags=--static --enable-version3 --enable-shared --disable-static --disable-debug --disable-autodetect --disable-everything --disable-programs --disable-doc --disable-network --disable-avdevice --disable-avformat --disable-avfilter --disable-swresample --enable-w32threads --enable-d3d11va --enable-dxva2 --enable-ffnvcodec --enable-nvenc --enable-amf --enable-libvpl --enable-encoder='h264_nvenc,h264_qsv,h264_amf' --extra-cflags=-I/tmp/sdw-ffmpeg-build/prefix/include --extra-ldflags='-L/tmp/sdw-ffmpeg-build/prefix/lib -static-libgcc -static-libstdc++ -Wl,--no-insert-timestamp' --extra-version=sidedisplay
